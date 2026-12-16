@@ -1,0 +1,4 @@
+request_id,status,duration_ms,ttft_ms
+c,ok,330,
+a,ok,110,25
+b,ok,200,60

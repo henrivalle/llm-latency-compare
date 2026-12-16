@@ -16,3 +16,13 @@ The latency report uses nearest-rank p50 and p95 on pairs that succeeded in both
 Exit status is `0` for a completed check with passing or absent gates, `1` for a gate failure, and `2` for invalid input. A requested p95 gate fails when no paired successes are available. `python -m pip install .` installs the `llm-latency-compare` command.
 
 The report counts requests that went from success to failure (`newly_failed_requests`) and from failure to success (`recovered_requests`). The net error rate can stay flat when one request recovers and another starts failing. Use `--max-newly-failed-requests 0` to fail the check when any previously successful request starts failing.
+
+## When successful requests have missing TTFT
+
+```sh
+python3 -m llm_latency_compare examples/missing-ttft/baseline.csv examples/missing-ttft/candidate.csv
+```
+
+All three synthetic requests succeeded twice, so `paired_successes` is `3`. Only `a` has a time to first token in both files. The baseline is missing it for `b`, and the candidate for `c`. The tool matches by ID, not row order, and never treats a blank as zero.
+
+Expect `paired_ttft: 1`: TTFT p95 falls from 30 to 25 ms even as duration p95 rises from 300 to 330 ms. The command exits `0` because no gates were requested.
